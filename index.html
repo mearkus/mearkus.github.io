@@ -310,6 +310,48 @@
       height: 14px;
     }
 
+    /* ---------- Tools: wider, side-by-side cards ---------- */
+
+    .tools {
+      margin-top: 3rem;
+    }
+
+    .grid-tools {
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 440px), 1fr));
+    }
+
+    .project.compact {
+      flex-direction: row;
+    }
+
+    .project.compact .hero {
+      flex: none;
+      width: 44%;
+      aspect-ratio: auto;
+      min-height: 100%;
+      border-bottom: none;
+      border-right: 1px solid var(--border);
+    }
+
+    .project.compact .badge {
+      top: 0.55rem;
+      right: 0.55rem;
+    }
+
+    @media (max-width: 520px) {
+      .project.compact {
+        flex-direction: column;
+      }
+
+      .project.compact .hero {
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        min-height: 0;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+      }
+    }
+
     footer {
       margin-top: 3.5rem;
       color: var(--muted);
@@ -377,8 +419,9 @@
     </header>
 
     <main>
-      <h2 class="section-title">Projects</h2>
-      <ul class="grid">
+      <section aria-labelledby="games-title">
+        <h2 class="section-title" id="games-title">Games</h2>
+        <ul class="grid">
         <li class="project">
           <div class="hero"><span class="badge badge-play">Play</span><img src="assets/projects/mrcluckers.jpg" alt="" width="960" height="540" loading="eager" /></div>
           <div class="body">
@@ -497,7 +540,13 @@
             </div>
           </div>
         </li>
-        <li class="project">
+        </ul>
+      </section>
+
+      <section class="tools" aria-labelledby="tools-title">
+        <h2 class="section-title" id="tools-title">Tools</h2>
+        <ul class="grid grid-tools">
+        <li class="project compact">
           <div class="hero"><span class="badge badge-code">Code</span><img src="assets/projects/our-meals.jpg" alt="" width="960" height="540" loading="lazy" /></div>
           <div class="body">
             <h3 class="project-name"><a href="https://github.com/mearkus/mealplanner" target="_blank" rel="noopener">Our Meals<span class="arrow" aria-hidden="true">↗</span></a></h3>
@@ -507,17 +556,18 @@
             </div>
           </div>
         </li>
-        <li class="project">
+        <li class="project compact">
           <div class="hero"><span class="badge badge-code">Code</span><img src="assets/projects/scalesync.svg" alt="" width="960" height="540" loading="lazy" /></div>
           <div class="body">
             <h3 class="project-name"><a href="https://github.com/mearkus/scalesync" target="_blank" rel="noopener">scalesync<span class="arrow" aria-hidden="true">↗</span></a></h3>
             <p class="blurb">Syncs body-composition readings from a Wyze Scale to Garmin Connect, automatically.</p>
             <div class="meta">
-              <ul class="tags"><li>Python</li><li>Tool</li></ul>
+              <ul class="tags"><li>Python</li><li>Automation</li></ul>
             </div>
           </div>
         </li>
-      </ul>
+        </ul>
+      </section>
     </main>
 
     <footer>mearkus.com</footer>
