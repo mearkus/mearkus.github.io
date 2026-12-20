@@ -6,7 +6,8 @@ Personal landing page, served at [mearkus.com](https://mearkus.com).
 
 1. Add a 960×540 hero image (JPG, or SVG for non-visual tools) to `assets/projects/`.
 2. Copy one of the `<li class="project">` cards in `index.html` and update the
-   link, image, name, blurb, tags and source link.
+   link, image, name, blurb and tags. Add a Source link (`<a class="source">`) only if
+   the repo is public; most of the game repos are private, so their cards have none.
 
 ## Analytics
 
